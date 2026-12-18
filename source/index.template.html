@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#111b42">
+<title>AI 娘十六人混战｜ · LINK RUSH</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23122256' d='M0 0H64V64H0z'/%3E%3Cpath fill='%23FFE95B' d='M35 3 9 38l22-4-8 27L55 21l-22 4z'/%3E%3C/svg%3E">
+<style>@@FILE:source/css/game.css@@</style>
+<style>@@FILE:source/css/roster.css@@</style></head>
+<body><script>@@FILE:source/js/portraits.js@@</script>
+<main id="app" data-state="loading">
+<div id="game">
+<canvas width="1920" height="1080" id="screen" aria-label="芯动对决的平台格斗场"></canvas>
+<section id="lobby" class="surface" hidden>
+  <div id="back"></div><div class="back-tint"></div><div class="comic"></div>
+  <div class="title"><div class="brand">芯动<span>对决</span><b>!</b></div><small>LINK <em>RUSH</em></small></div>
+  <nav id="modes" aria-label="对战模式"></nav>
+  <div id="seatCount" role="group" aria-label="参赛人数"><button data-size="2">2 人</button><button data-size="3">3 人</button><button data-size="4">4 人</button></div>
+  <div id="party" aria-label="参赛选手" hidden></div>
+  <div class="side left" id="side0">
+    <div class="plate"></div><strong class="letter" aria-hidden="true"></strong>
+    <div class="hero"><img alt="" draggable="false"></div>
+    <div class="namebox"><button class="tag" aria-label="席位一 · 操控方与选人"></button><b></b><small></small><em></em></div>
+    <div class="picks"></div>
+  </div>
+  <div class="side right" id="side1">
+    <div class="plate"></div><strong class="letter" aria-hidden="true"></strong>
+    <div class="hero"><img alt="" draggable="false"></div>
+    <div class="namebox"><button class="tag" aria-label="席位二 · 操控方与选人"></button><b></b><small></small><em></em></div>
+    <div class="picks"></div>
+  </div>
+  <div id="middle">
+    <div id="versus"><span>V</span><b>S</b></div>
+    <div id="arenaPick"><button id="stagePrev" aria-label="上一个场地">‹</button><button id="stageName"></button><button id="stageNext" aria-label="下一个场地">›</button></div>
+    <button id="rulesButton" class="summary"></button>
+
+  </div>
+  <div class="startBlock">
+    <button id="start-btn"><span>开始对战</span><b>❯</b></button>
+    <div id="hint">按 Enter 开始</div>
+  </div>
+  <div id="lobbyEdge"><button id="random">随机搭配</button><button id="catalog" aria-label="查看全部角色"></button><button id="rulesShortcut">对战设置</button></div>
+</section>
+<div id="hud" hidden>
+  <div class="arenaTitle"><span id="stageLabel"></span><b id="modeLabel"></b></div>
+  <div id="spectate" hidden><button id="slow">1×</button><button id="swap">加入对战</button></div>
+  <div id="training" hidden><button id="dropTest">道具</button><button id="dummy">木桩</button><button id="plus">+30%</button><button id="max">超频</button><button id="reset">重置</button></div>
+  <div id="helpStrip" hidden>A D 移动　空格 跳跃　J 轻击　K 重击　L 技能　I 防御</div>
+  <button id="pause" class="icon" aria-label="暂停" title="暂停 Esc"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+</div>
+<div id="tools" hidden>
+  <button class="icon" id="help" title="招式与操作" aria-label="招式与操作">?</button>
+  <button class="icon" id="sound" title="音效与音乐" aria-label="音效与音乐"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path class="wave" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
+  <button class="icon" id="full" title="全屏 F" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div>
+<section id="result" class="surface" hidden>
+  <div class="rays"></div>
+  <img id="winHero" alt="" draggable="false">
+  <div class="winCopy">
+    <div class="winCap" id="winCap">VICTORY</div>
+    <h1 id="winner"></h1>
+    <div id="winStats"></div>
+    <div class="actions"><button id="again" class="primary">再来一局</button><button id="recap" title="重看最后八秒，可调整速度">决胜 8 秒</button><button id="replay">整局回放</button><button id="backLobby">选人</button></div>
+    <div id="replayHint"></div>
+  </div>
+</section>
+<div id="overlay" class="surface" hidden>
+ <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+   <header><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭">×</button></header>
+   <div id="content"></div>
+ </section>
+</div>
+<div class="surface" id="loader"><div class="brand">芯动<span>对决</span><b>!</b></div><p id="loadMsg">正在进入竞技场…</p><div class="loadbar"><div id="progress"></div></div></div>
+</div>
+<div id="touch" hidden>
+  <div class="stick" id="stick" aria-label="方向摇杆"><div></div></div>
+  <div class="buttons">
+    <button data-act="guard">防</button><button data-act="grab">投</button><button data-act="burst">超</button>
+    <button data-act="light">击</button><button data-act="heavy">重</button><button data-act="skill">技</button><button data-act="jump">跳</button>
+  </div>
+</div>
+</main>
+<script>@@FILE:source/js/assets-and-data.js@@</script>
+<script>@@FILE:source/js/atlas.js@@</script>
+<script>@@FILE:source/js/approved-roster.js@@</script>
+<script>@@FILE:source/js/roster.js@@</script>
+<script>@@FILE:source/js/companions.js@@</script>
+<script>@@FILE:source/js/partners.js@@</script>
+<script>@@FILE:source/js/tryout.js@@</script>
+<script>@@FILE:source/js/beacons.js@@</script>
+<script>@@FILE:source/js/resonance.js@@</script>
+<script>@@FILE:source/js/items.js@@</script>
+<script>@@FILE:source/js/simulation.js@@</script>
+<script>@@FILE:source/js/audio.js@@</script>
+<script>@@FILE:source/js/cargo.js@@</script>
+<script>@@FILE:source/js/view.js@@</script>
+<script>@@FILE:source/js/main.js@@</script>
+<style>@@FILE:source/css/hd.css@@</style>
+<section id="lineupShelter" aria-labelledby="lineupTitle"><article>
+  <div class="over">LINK RUSH / 实战 HD v3 · 本机试玩</div><h1 id="lineupTitle">AI 娘十六人混战</h1>
+  <p>八组形象，原比例与 Q 版分别可选。选 2–4 位混战，也可以让电脑对打。</p>
+  <div id="lineupCards"></div><button id="lineupStart">进入选角</button>
+  <div id="lineupStatus" aria-live="polite"></div><footer>本机非商业试装。角色素材源与用法见同目录说明，不是正式发行版。</footer>
+</article></section><script>@@FILE:source/js/private-timelines.js@@</script><script>@@FILE:source/js/hd-raster.js@@</script></body>
+</html>

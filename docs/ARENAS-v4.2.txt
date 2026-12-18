@@ -1,0 +1,17 @@
+芯动对决 · 机关地图试玩 v4.2
+保留三张现有地图、16位角色、原运动速度、蹲拳及高清动作。新增三张独立布局：
+
+04 回声闸庭：中央实心隔墙，屋顶可立足。不能直穿墙，也不能按下穿过墙顶；从两侧跳过或先踩边台。墙会拦截常规格斗攻击路径与角色弹体。关机关时几何保留。
+05 云港升降枢纽：左右梯异相运行，载着角色与平台依附物移动；等梯到高处再跳到中央平台更省二段跳。关机关后梯固定在中层。
+06 余烬冷却走廊：左右间隔交替喷火。脚下虚线框 + 1.6秒倒计时 + 原创音讯，喷发每人每次最多8%及适度击退。中间安全带和高台可躲；无敌星与无敌动作有效。关机关不喷火。
+
+在选择场地中点任意一张，开启或关闭“场地机关”；关闭不删除基础地形。
+本版为独立浏览器离线私人试玩，不依赖网络、其他程序或 Nintendo 素材。
+布局与风格为原创；玩法灵感来源 Nintendo 官方关卡页与 DOJO（动态地形、墙的路线价值和提前预警）：
+https://www.smashbros.com/en_GB/stage/
+https://www.smashbros.com/wii/en_us/stages/stage13.html
+https://www.smashbros.com/wii/en_us/stages/stage17.html
+
+开发重建：在同一目录保留 arena-extra-{data,rules,view}.js。
+python3 apply-stages-v42.py AI-Musume-Brawl-Motion-v4.1.html AI-Musume-Brawl-Arenas-v4.2.html
+输入来源：实测 v4.1 HTML SHA256 333aaaae47ac5c5047105d7069f9f66d65d85b7e1ca3221c1638273b764b5adb。

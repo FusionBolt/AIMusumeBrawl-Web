@@ -1,0 +1,34 @@
+{
+  "off": {
+    "stage": "余烬冷却走廊",
+    "phase": null,
+    "motion": false
+  },
+  "on": {
+    "stage": "余烬冷却走廊",
+    "phase": "idle",
+    "motion": true
+  },
+  "checks": [
+    {
+      "stage": 4,
+      "mt": true,
+      "ticks": 850
+    },
+    {
+      "stage": 4,
+      "mt": false,
+      "ticks": 850
+    },
+    {
+      "stage": 5,
+      "mt": true,
+      "ticks": 850
+    },
+    {
+      "stage": 5,
+      "mt": false,
+      "ticks": 850
+    }
+  ]
+}

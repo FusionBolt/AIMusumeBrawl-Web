@@ -1,0 +1,1 @@
+window.RUSH_HD_READY_V1=@@FILE:source/packs/portraits.json@@;window.applyReadyDensity=function(img,key){const a=window.RUSH_HD_READY_V1[key];if(a){img.dataset.readyHd=key;img.style.setProperty("--native-density",Math.floor(a[2]/1.8)+"px");}else{delete img.dataset.readyHd;img.style.removeProperty("--native-density");}};

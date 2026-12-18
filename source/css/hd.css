@@ -1,0 +1,23 @@
+
+#lineupShelter{position:fixed;inset:0;z-index:120;background:radial-gradient(ellipse at 49% 6%,#264e85,#101e3e 75%);overflow:auto;touch-action:pan-y;display:grid;place-items:center;padding:20px}
+#lineupShelter article{background:linear-gradient(160deg,#1b4071,#131f46);color:#e7f8ff;border:1px solid #7ac4df91;border-radius:22px;max-width:1120px;width:100%;padding:clamp(17px,2.7vw,28px);text-align:center;box-shadow:0 28px 80px #0c143aba}
+#lineupShelter h1{font-size:clamp(23px,4.11vw,43px);color:#fff1b8;margin:.12em 0}
+#lineupShelter .over{font-size:12px;letter-spacing:.16em;color:#a5e7ff}
+#lineupShelter p{font-size:clamp(13px,1.5vw,16px);line-height:1.55;color:#d6edf9;margin:8px 0}
+#lineupCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 16px}
+.lineupCard{padding:10px 5px;background:#182956;border:1px solid #62a5d18f;border-radius:12px;min-width:0;color:#bde9fc}
+.lineupCard b{font-size:clamp(12px,2.1vw,20px);letter-spacing:.03em}
+.duet{margin-top:4px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.duet figure{height:auto;margin:0;min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:3px}
+.duet img{object-fit:contain;width:100%;height:clamp(72px,21vh,178px);object-position:center bottom}
+.duet figure:nth-child(2) img{height:clamp(59px,16vh,143px)}
+.duet figcaption{font-size:clamp(10px,1.1vw,13px);margin-top:4px}
+#lineupStart{margin-top:8px;min-height:48px;font-weight:900;font-size:16px;background:#ffe05f;color:#142449;padding:9px 31px;border-radius:12px}
+#lineupStatus{min-height:1.4em;margin-top:6px;font-size:13px}
+#lineupShelter footer{color:#9bc1da;font-size:12px}
+@media(max-width:740px){#lineupCards{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 9px}#lineupShelter article{max-width:490px}}
+@media(max-width:480px){.duet img{max-height:92px}.duet figure:nth-child(2) img{max-height:75px}.duet{gap:0}.lineupCard{padding:5px 3px}}
+
+#lineupCards{grid-template-columns:repeat(4,minmax(0,1fr));margin:13px 0 9px;gap:8px}
+.duet img{max-height:101px}.duet figure:nth-child(2) img{max-height:77px}
+@media(max-width:480px){#lineupCards{grid-template-columns:repeat(2,minmax(0,1fr))}.duet img{max-height:83px}.duet figure:nth-child(2) img{max-height:65px}}
